@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  apml:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: autopeptideml:latest
+    volumes:
+      - ./data:/workspace/data          # put your CSVs / FASTAs here
+      - ./output:/workspace/output      # results land here
+      - ./models:/workspace/models      # saved model artefacts
+    environment:
+      - PYTHONUNBUFFERED=1
+    stdin_open: true
+    tty: true
+    # Override the command at run-time:
+    #   docker compose run apml build --outdir /workspace/output
+    #   docker compose run apml predict /workspace/output /workspace/data/test.csv
